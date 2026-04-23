@@ -1,0 +1,330 @@
+.planner-page {
+  height: calc(100vh - 30px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; 
+}
+
+.planner-layout {
+  display: flex;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+.navbar-logo span{
+  color: #804AE0;
+}
+
+.planner-left {
+  flex: 1;
+  min-width: 45%;
+  background-image: url(../../assests/sign-in.png);
+  background-size: cover;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.planner-right {
+  flex: 1;
+  min-width: 50%;
+  padding: 1rem;
+  padding-left: 2rem;
+  background-color: #fff;
+  overflow-y: auto;
+  border-radius: 12px;
+}
+
+.container {
+  width: 100%;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.container h2 {
+  font-size: 1.7rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.container h2 span {
+  color: #111;
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: center;
+}
+
+.google-btn {
+  width: 40%;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(128, 74, 224, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  background-color: #631BE5;
+  color: white;
+}
+
+.signin-btn {
+  width: 40%;
+  padding: 0.9rem;
+  background-color: #631BE5;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(128, 74, 224, 0.3);
+  cursor: pointer;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.google-btn:hover, .signin-btn:hover {
+  background: linear-gradient(45deg, #631BE5, #9D6BFF);
+  box-shadow: 0 6px 20px rgba(128, 74, 224, 0.4);
+  transform: translateY(-2px);
+}
+
+.divider {
+  margin: 1.5rem 0 0.5rem;
+  border: none;
+  height: 1px;
+  background: #eee;
+}
+
+.or {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 1rem;
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+.input-group label {
+  font-weight: 600;
+  font-size: 1rem;
+  
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 12px;
+  border: none;
+  background: #eef3ff;
+  margin-top: 12px ;
+  font-size: 0.9rem;
+}
+
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.remember-forgot a {
+  color: #804AE0;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer {
+  font-size: 0.85rem;
+  color: #444;
+}
+
+.footer a {
+  color: #804AE0;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.icon{
+  background: #fff;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+/* Form title animation */
+.form-title {
+  transition: all 0.3s ease;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.form-title.login {
+  animation: slideIn 0.3s ease forwards;
+}
+
+.form-title.signup {
+  animation: slideIn 0.3s ease forwards;
+}
+
+/* Field animations */
+.name-field, .confirm-field {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.name-field.visible, .confirm-field.visible {
+  max-height: 100px;
+  opacity: 1;
+  margin-bottom: 1rem;
+}
+
+.remember-forgot {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.remember-forgot.visible {
+  max-height: 50px;
+  opacity: 1;
+  margin-bottom: 1.5rem;
+}
+
+/* Keyframes for slide animation */
+@keyframes slideIn {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Container for password fields */
+.password-container {
+  display: flex;
+  gap: 1rem;
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
+
+.password-container.login {
+  flex-direction: column;
+}
+
+.password-container.signup {
+  flex-direction: row;
+}
+
+.password-container.signup .input-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.name-field, .confirm-field, .remember-forgot {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+.name-field.visible, 
+.confirm-field.visible, 
+.remember-forgot.visible {
+  max-height: 100px;
+  opacity: 1;
+  transform: translateY(0);
+  margin-bottom: 1rem;
+}
+
+.email-field {
+  transition: all 0.4s ease;
+}
+
+.form-title {
+  transition: all 0.4s ease;
+  transform: translateY(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .password-container.signup {
+    flex-direction: column;
+  }
+  
+  .password-container.signup .input-group {
+    width: 100%;
+  }
+}
+
+.password-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: all 0.3s ease;
+}
+
+.password-fields.signup-mode {
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.password-fields.signup-mode .input-group {
+  width: 48%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .planner-layout {
+    flex-direction: column;
+  }
+
+  .planner-left {
+    display: none; /* Hide the image completely */
+  }
+
+  .planner-right {
+    min-width: 100%;
+    padding: 1rem;
+    border-radius: 0;
+  }
+
+  .container {
+    padding: 1.5rem;
+  }
+}
+
+/* For very small screens */
+@media (max-width: 480px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .google-btn,
+  .signin-btn {
+    width: 100%;
+  }
+
+  .password-container.signup {
+    flex-direction: column;
+  }
+
+  .password-container.signup .input-group {
+    width: 100%;
+  }
+}

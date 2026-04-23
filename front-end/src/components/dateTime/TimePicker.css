@@ -1,0 +1,58 @@
+.time-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  cursor: pointer;
+  padding: 0.8rem;
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+.time-input-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: nowrap;  /* Prevent wrapping */
+}
+
+.time-input {
+  width: 24px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-size: 14px;
+  padding: 2px;
+  outline: none;
+  flex-shrink: 0;  /* Prevent shrinking */
+}
+
+.time-input:focus {
+  background: #f0f7ff;
+  border-radius: 4px;
+}
+
+.time-separator {
+  font-weight: bold;
+  user-select: none;
+  flex-shrink: 0;  /* Prevent shrinking */
+}
+
+.period-toggle {
+  background: #f5f5f5;
+  border: none;
+  border-radius: 4px;
+  padding: 2px 8px;
+  margin-left: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+  flex-shrink: 0;  /* Prevent shrinking */
+  white-space: nowrap;  /* Prevent text wrapping */
+}
+
+.period-toggle:hover {
+  background: #e0e0e0;
+}

@@ -1,0 +1,438 @@
+/* Base styles for MyPlans component */
+.my-plans-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.my-plans-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.my-plans-header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+.results-count {
+  color: #666;
+  font-size: 14px;
+}
+
+.plans-scroll-container {
+  overflow-x: auto;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.plans-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.plans-table th {
+  background-color: #f8f9fa;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #555;
+  border-bottom: 2px solid #dee2e6;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.plans-table td {
+  padding: 12px;
+  border-bottom: 1px solid #dee2e6;
+  vertical-align: middle;
+}
+
+.plan-row {
+  transition: all 0.3s ease;
+}
+
+.plan-row:hover {
+  background-color: #f8f9fa;
+}
+
+.plan-row.deleting {
+  opacity: 0.5;
+  transform: scale(0.98);
+}
+
+.place-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.area-image-container {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.area-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.prediction-bar {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+  color: var(--text-color);
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.myPlans-delete-btn {
+  background: none;
+  border: none;
+  color: #dc3545;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.myPlans-delete-btn:hover {
+  background-color: rgba(220, 53, 69, 0.1);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.empty-state p {
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.signin-prompt-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: background-color 0.2s ease;
+}
+
+.signin-prompt-btn:hover {
+  background-color: #0056b3;
+}
+
+.signin-prompt-btn:active {
+  transform: translateY(1px);
+}
+
+/* Hide cards layout by default */
+.plans-cards {
+  display: none;
+}
+
+/* Card-based mobile layout */
+.plan-card {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid #dee2e6;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+}
+
+.plan-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.plan-card.deleting {
+  opacity: 0.5;
+  transform: scale(0.98);
+}
+
+.plan-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.plan-card-place {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.plan-card-place .area-image-container {
+  width: 36px;
+  height: 36px;
+}
+
+.plan-card-place-name {
+  font-weight: 500;
+  font-size: 15px;
+  color: #333;
+  line-height: 1.3;
+}
+
+.plan-card-delete {
+  background: none;
+  border: none;
+  color: #dc3545;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 4px;
+  margin-left: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.plan-card-delete:hover {
+  background-color: rgba(220, 53, 69, 0.1);
+}
+
+.plan-card-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.plan-card-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.plan-card-detail-label {
+  color: #666;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 10px;
+}
+
+.plan-card-detail-value {
+  color: #333;
+  font-weight: 400;
+}
+
+.plan-card-prediction {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+.plan-card-prediction .prediction-bar {
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 6px;
+}
+
+/* Tablet styles */
+@media (max-width: 768px) {
+  .my-plans-container {
+    padding: 16px;
+  }
+  
+  .my-plans-header h2 {
+    font-size: 22px;
+  }
+  
+  .plans-table {
+    min-width: 500px;
+  }
+  
+  .plans-table th,
+  .plans-table td {
+    padding: 10px 8px;
+  }
+  
+  .plans-table th {
+    font-size: 11px;
+  }
+  
+  .place-cell {
+    gap: 8px;
+  }
+  
+  .area-image-container {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Mobile styles - Switch to card layout */
+@media (max-width: 640px) {
+  .my-plans-container {
+    padding: 16px 12px 40px 12px; /* Added bottom padding */
+  }
+  
+  .my-plans-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .my-plans-header h2 {
+    font-size: 20px;
+  }
+  
+  .results-count {
+    font-size: 12px;
+  }
+  
+  .plans-scroll-container {
+    overflow-x: visible;
+    box-shadow: none;
+    background: transparent;
+    margin-bottom: 20px; /* Added bottom margin */
+  }
+  
+  /* Hide table, show cards */
+  .plans-table {
+    display: none;
+  }
+  
+  .plans-cards {
+    display: block;
+    padding-bottom: 20px; /* Added bottom padding to cards container */
+  }
+  
+.empty-state {
+    padding: 0 16px 40px 16px; /* Removed top padding, kept bottom padding */
+  }
+  
+  .empty-state p {
+    font-size: 14px;
+  }
+  
+  .signin-prompt-btn {
+    padding: 10px 20px;
+    font-size: 13px;
+    width: 100%;
+    max-width: 200px;
+  }
+  
+  .loading-state {
+    padding: 40px 16px;
+  }
+}
+
+/* Extra small mobile optimization */
+@media (max-width: 480px) {
+ .empty-state {
+    padding: 0 16px 30px 16px; /* Removed top padding, adjusted bottom padding */
+  }
+  .my-plans-container {
+    padding: 12px 8px 40px 8px; /* Added bottom padding */
+  }
+  
+  .my-plans-header h2 {
+    font-size: 18px;
+  }
+  
+  .plan-card {
+    padding: 12px;
+    margin-bottom: 12px; /* Increased margin between cards */
+  }
+  
+  .plan-card-place .area-image-container {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .plan-card-place-name {
+    font-size: 14px;
+  }
+  
+  .plan-card-details {
+    gap: 8px;
+    font-size: 12px;
+  }
+  
+  .plan-card-detail-label {
+    font-size: 9px;
+  }
+  
+  .plan-card-prediction .prediction-bar {
+    width: fit-content;
+    font-size: 0.8rem;
+    padding: 2px 5px;
+  }
+  
+  .plans-cards {
+    padding-bottom: 30px; /* Extra bottom padding for small screens */
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+    .empty-state {
+    padding: 0 10px 20px 10px; /* Removed top padding, adjusted side and bottom padding */
+  }
+  
+  .my-plans-container {
+    padding: 10px 6px 40px 6px; /* Added bottom padding */
+  }
+  
+  .my-plans-header {
+    margin-bottom: 16px;
+  }
+  
+  .my-plans-header h2 {
+    font-size: 16px;
+  }
+  
+  .plan-card {
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .plan-card-place .area-image-container {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .plan-card-place-name {
+    font-size: 13px;
+  }
+  
+  .plan-card-details {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  
+  .plan-card-prediction {
+    margin-top: 2px;
+  }
+  
+  .plans-cards {
+    padding-bottom: 40px; /* Extra bottom padding for very small screens */
+  }
+}
