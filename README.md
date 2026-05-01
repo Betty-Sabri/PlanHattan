@@ -197,6 +197,4 @@ Access:
 -   Docker-based deployment\
 -   Nginx recommended for HTTPS
 
-------------------------------------------------------------------------
-
 
